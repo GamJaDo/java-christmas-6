@@ -1,18 +1,32 @@
 package christmas.controller;
 
 import christmas.domain.Menu;
+import christmas.domain.Visit;
 import christmas.service.ChristmasService;
+import christmas.view.InputView;
+import christmas.view.OutputView;
 import java.util.List;
 
 public class ChristmasController {
 
-    private final ChristmasService christmasService;
-
-    public ChristmasController(ChristmasService christmasService) {
-        this.christmasService = christmasService;
-    }
+    private final InputView inputView = new InputView();
+    private final OutputView outputView = new OutputView();
+    private final ChristmasService christmasService = new ChristmasService();
 
     public void run() {
         List<Menu> menus = christmasService.menusInit();
+
+        outputView.hello();
+        Visit visit = readVisitTry();
+    }
+
+    private Visit readVisitTry() {
+        while (true) {
+            try {
+                return inputView.readVisit();
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 }
