@@ -1,5 +1,6 @@
 package christmas.view;
 
+import christmas.domain.Badge;
 import christmas.domain.Benefit;
 import christmas.domain.December;
 import christmas.domain.OrderMenu;
@@ -86,6 +87,42 @@ public class OutputView {
             return;
         }
         System.out.printf("%,d원\n", orderTotalAmount.getOrderTotalAmount());
+    }
+
+    public void printBadge(Benefit benefit) {
+        System.out.println();
+        System.out.println("<12월 이벤트 배지>");
+        Badge badge = new Badge(0, 0, 0);
+        currentBadge(benefit, badge);
+        if (!badge.totalBadge()) {
+            System.out.println("없음");
+        }
+        if (badge.getStar() == 1) {
+            System.out.println("스타");
+        }
+        if (badge.getTree() == 1) {
+            System.out.println("트리");
+        }
+        if (badge.getSanta() == 1) {
+            System.out.println("산타");
+        }
+    }
+
+    private void currentBadge(Benefit benefit, Badge badge) {
+        if (badge.distinctionSanta(benefit.getBenefitTotalAmount())) {
+            badge.currentSanta();
+            return;
+        }
+
+        if (badge.distinctionTree(benefit.getBenefitTotalAmount())) {
+            badge.currentTree();
+            return;
+        }
+
+        if (badge.distinctionStar(benefit.getBenefitTotalAmount())) {
+            badge.currentStar();
+            return;
+        }
     }
 
     private void printBenefitDetails(Benefit benefit) {

@@ -5,7 +5,8 @@ public class Visit {
     private final int visit;
 
     public Visit(String visit) {
-        validateVisitSize(visit);
+        validateDigit(visit);
+        validateVisitSize(Integer.parseInt(visit));
         this.visit = Integer.parseInt(visit);
     }
 
@@ -13,8 +14,14 @@ public class Visit {
         return visit;
     }
 
-    private void validateVisitSize(String visit) {
-        if (Integer.parseInt(visit) < 1 || Integer.parseInt(visit) > 31) {
+    private void validateDigit(String visit) {
+        if (!visit.matches("\\d+")) {
+            throw new IllegalArgumentException("[ERROR] 유효하지 않은 날짜입니다. 다시 입력해 주세요.");
+        }
+    }
+
+    private void validateVisitSize(int visit) {
+        if (visit < 1 || visit > 31) {
             throw new IllegalArgumentException("[ERROR] 유효하지 않은 날짜입니다. 다시 입력해 주세요.");
         }
     }

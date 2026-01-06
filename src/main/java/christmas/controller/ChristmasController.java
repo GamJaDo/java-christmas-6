@@ -32,6 +32,7 @@ public class ChristmasController {
         outputView.benefitDetails(visit, benefit, orderMenus);
         outputView.printBenefitTotalAmount(benefit);
         outputView.printEstimatedPaymentAmountAfterDiscount(benefit, orderTotalAmount);
+        outputView.printBadge(benefit);
     }
 
     private Visit readVisitTry() {

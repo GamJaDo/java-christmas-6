@@ -23,9 +23,9 @@ public class ChristmasService {
         menus.add(new Menu("초코케이크", 15000, MenuCategory.DESSERT));
         menus.add(new Menu("아이스크림", 6000, MenuCategory.DESSERT));
 
-        menus.add(new Menu("제로콜라", 3000, MenuCategory.DESSERT));
-        menus.add(new Menu("레드와인", 60000, MenuCategory.DESSERT));
-        menus.add(new Menu("샴페인", 25000, MenuCategory.DESSERT));
+        menus.add(new Menu("제로콜라", 3000, MenuCategory.DRINK));
+        menus.add(new Menu("레드와인", 60000, MenuCategory.DRINK));
+        menus.add(new Menu("샴페인", 25000, MenuCategory.DRINK));
 
         return menus;
     }
