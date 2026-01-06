@@ -56,9 +56,8 @@ public class InputView {
     private void validateDuplicationOrderMenu(OrderMenu target, List<OrderMenu> orderMenus) {
         for (OrderMenu orderMenu : orderMenus) {
             if (target.getName().equals(orderMenu.getName())) {
-                return;
+                throw new IllegalArgumentException("[ERROR] 유효하지 않은 주문입니다. 다시 입력해 주세요.");
             }
         }
-        throw new IllegalArgumentException("[ERROR] 유효하지 않은 주문입니다. 다시 입력해 주세요.");
     }
 }

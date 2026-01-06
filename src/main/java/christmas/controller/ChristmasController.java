@@ -17,10 +17,12 @@ public class ChristmasController {
     public void run() {
         List<Menu> menus = christmasService.menusInit();
 
-        outputView.hello();
+        outputView.printHello();
         Visit visit = readVisitTry();
         List<OrderMenu> orderMenus = readOrderMenusTry(menus);
 
+        outputView.printPreview(visit);
+        outputView.printOrder(orderMenus);
     }
 
     private Visit readVisitTry() {

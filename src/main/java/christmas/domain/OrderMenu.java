@@ -22,4 +22,8 @@ public class OrderMenu {
     public String getName() {
         return name;
     }
+
+    public int getCount() {
+        return count;
+    }
 }
