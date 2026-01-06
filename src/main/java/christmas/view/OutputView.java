@@ -3,6 +3,7 @@ package christmas.view;
 import christmas.domain.Benefit;
 import christmas.domain.December;
 import christmas.domain.OrderMenu;
+import christmas.domain.OrderTotalAmount;
 import christmas.domain.Visit;
 import christmas.service.ChristmasService;
 import java.util.List;
@@ -27,22 +28,23 @@ public class OutputView {
         }
     }
 
-    public int printTotalOrderAmountBeforeDiscount(List<OrderMenu> orderMenus) {
+    public OrderTotalAmount printTotalOrderAmountBeforeDiscount(List<OrderMenu> orderMenus) {
         int totalAmount = 0;
         System.out.println();
         for (OrderMenu orderMenu : orderMenus) {
             totalAmount += orderMenu.getPrice();
         }
+        OrderTotalAmount orderTotalAmount = new OrderTotalAmount(totalAmount);
         System.out.println("<할인 전 총주문 금액>");
-        System.out.printf("%,d원\n", totalAmount);
+        System.out.printf("%,d원\n", orderTotalAmount.getOrderTotalAmount());
 
-        return totalAmount;
+        return orderTotalAmount;
     }
 
-    public void giveawayMenu(Benefit benefit, int totalAmount) {
+    public void giveawayMenu(Benefit benefit, OrderTotalAmount orderTotalAmount) {
         System.out.println();
         System.out.println("<증정 메뉴>");
-        if (totalAmount > 120000) {
+        if (orderTotalAmount.freeChampagne()) {
             System.out.println("삼페인 1개");
             benefit.setGiveawayEvent();
             return;
@@ -67,6 +69,23 @@ public class OutputView {
         }
         benefit.calculateBenefitTotalAmount();
         printBenefitDetails(benefit);
+    }
+
+    public void printBenefitTotalAmount(Benefit benefit) {
+        System.out.println();
+        System.out.println("<총혜택 금액>");
+        System.out.printf("-%,d원\n", benefit.getBenefitTotalAmount());
+    }
+
+    public void printEstimatedPaymentAmountAfterDiscount(Benefit benefit, OrderTotalAmount orderTotalAmount) {
+        System.out.println();
+        System.out.println("<할인 후 예상 결제 금액>");
+        if (benefit.getGiveawayEvent() > 0) {
+            System.out.printf("%,d원\n",
+                orderTotalAmount.getOrderTotalAmount() - benefit.getBenefitTotalAmountWithoutGiveaway());
+            return;
+        }
+        System.out.printf("%,d원\n", orderTotalAmount.getOrderTotalAmount());
     }
 
     private void printBenefitDetails(Benefit benefit) {

@@ -43,6 +43,10 @@ public class Benefit {
         return benefitTotalAmount;
     }
 
+    public int getBenefitTotalAmountWithoutGiveaway() {
+        return benefitTotalAmount - giveawayEvent;
+    }
+
     public void calculateChristmasDiscount(int visit) {
         this.christmasDiscount = (visit - 1) * 100 + 1000;
     }
