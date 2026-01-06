@@ -12,5 +12,11 @@ public class Menu {
         this.menuCategory = menuCategory;
     }
 
+    public String getName() {
+        return name;
+    }
 
+    public int getPrice() {
+        return price;
+    }
 }

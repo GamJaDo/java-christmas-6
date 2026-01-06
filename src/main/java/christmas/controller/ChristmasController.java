@@ -15,14 +15,11 @@ public class ChristmasController {
     private final ChristmasService christmasService = new ChristmasService();
 
     public void run() {
-        /*
         List<Menu> menus = christmasService.menusInit();
 
         outputView.hello();
         Visit visit = readVisitTry();
-
-         */
-        List<OrderMenu> orderMenus = readOrderMenusTry();
+        List<OrderMenu> orderMenus = readOrderMenusTry(menus);
 
     }
 
@@ -36,10 +33,10 @@ public class ChristmasController {
         }
     }
 
-    private List<OrderMenu> readOrderMenusTry() {
+    private List<OrderMenu> readOrderMenusTry(List<Menu> menus) {
         while (true) {
             try {
-                return inputView.readOrderMenus();
+                return inputView.readOrderMenus(menus);
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }

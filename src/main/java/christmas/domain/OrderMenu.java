@@ -3,12 +3,23 @@ package christmas.domain;
 public class OrderMenu {
 
     private final String name;
-    private final int price;
     private final int count;
+    private final int price;
 
-    public OrderMenu(String name, int price, int count) {
+    public OrderMenu(String name, String count, int price) {
         this.name = name;
-        this.price = price;
-        this.count = count;
+        validateCount(count);
+        this.count = Integer.parseInt(count);
+        this.price = Integer.parseInt(count) * price;
+    }
+
+    private void validateCount(String count) {
+        if (Integer.parseInt(count) < 1) {
+            throw new IllegalArgumentException("[ERROR] 유효하지 않은 주문입니다. 다시 입력해 주세요.");
+        }
+    }
+
+    public String getName() {
+        return name;
     }
 }
