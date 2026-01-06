@@ -1,5 +1,6 @@
 package christmas.controller;
 
+import christmas.domain.Benefit;
 import christmas.domain.Menu;
 import christmas.domain.OrderMenu;
 import christmas.domain.Visit;
@@ -23,8 +24,11 @@ public class ChristmasController {
 
         outputView.printPreview(visit);
         outputView.printOrder(orderMenus);
+
+        Benefit benefit = new Benefit(0, 0, 0, 0, 0);
         int totalAmount = outputView.printTotalOrderAmountBeforeDiscount(orderMenus);
-        outputView.giveawayMenu(totalAmount);
+        outputView.giveawayMenu(benefit, totalAmount);
+        outputView.benefitDetails(visit, benefit, orderMenus);
     }
 
     private Visit readVisitTry() {

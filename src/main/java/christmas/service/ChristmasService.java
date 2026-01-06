@@ -2,6 +2,7 @@ package christmas.service;
 
 import christmas.domain.Menu;
 import christmas.domain.MenuCategory;
+import christmas.domain.OrderMenu;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -36,5 +37,34 @@ public class ChristmasService {
             }
         }
         throw new IllegalArgumentException("[ERROR] 유효하지 않은 주문입니다. 다시 입력해 주세요.");
+    }
+
+    public MenuCategory getMenuCategory(String menuName, List<Menu> menus) {
+        for (Menu menu : menus) {
+            if (menuName.equals(menu.getName())) {
+                return menu.getMenuCategory();
+            }
+        }
+        return null;
+    }
+
+    public int countDissert(List<OrderMenu> orderMenus) {
+        int dissertCount = 0;
+        for (OrderMenu orderMenu : orderMenus) {
+            if (orderMenu.getMenuCategory().equals(MenuCategory.DESSERT)) {
+                dissertCount += 1;
+            }
+        }
+        return dissertCount;
+    }
+
+    public int countMain(List<OrderMenu> orderMenus) {
+        int mainCount = 0;
+        for (OrderMenu orderMenu : orderMenus) {
+            if (orderMenu.getMenuCategory().equals(MenuCategory.MAIN)) {
+                mainCount += 1;
+            }
+        }
+        return mainCount;
     }
 }

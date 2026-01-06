@@ -2,6 +2,7 @@ package christmas.view;
 
 import camp.nextstep.edu.missionutils.Console;
 import christmas.domain.Menu;
+import christmas.domain.MenuCategory;
 import christmas.domain.OrderMenu;
 import christmas.domain.Visit;
 import christmas.service.ChristmasService;
@@ -32,7 +33,8 @@ public class InputView {
             validateHasHyphen(commaDivision);
             String[] hyphenDivision = commaDivision.split("-");
             int price = christmasService.existenceMenu(hyphenDivision[0], menus);
-            OrderMenu orderMenu = new OrderMenu(hyphenDivision[0], hyphenDivision[1], price);
+            MenuCategory menuCategory = christmasService.getMenuCategory(hyphenDivision[0], menus);
+            OrderMenu orderMenu = new OrderMenu(hyphenDivision[0], hyphenDivision[1], price, menuCategory);
 
             validateDuplicationOrderMenu(orderMenu, orderMenus);
             orderMenus.add(orderMenu);
