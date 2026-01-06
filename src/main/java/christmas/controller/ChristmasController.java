@@ -23,6 +23,8 @@ public class ChristmasController {
 
         outputView.printPreview(visit);
         outputView.printOrder(orderMenus);
+        int totalAmount = outputView.printTotalOrderAmountBeforeDiscount(orderMenus);
+        outputView.giveawayMenu(totalAmount);
     }
 
     private Visit readVisitTry() {

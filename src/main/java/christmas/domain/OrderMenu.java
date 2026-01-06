@@ -10,7 +10,7 @@ public class OrderMenu {
         this.name = name;
         validateCount(count);
         this.count = Integer.parseInt(count);
-        this.price = Integer.parseInt(count) * price;
+        this.price = this.count * price;
     }
 
     private void validateCount(String count) {
@@ -25,5 +25,9 @@ public class OrderMenu {
 
     public int getCount() {
         return count;
+    }
+
+    public int getPrice() {
+        return price;
     }
 }

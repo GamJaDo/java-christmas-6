@@ -19,7 +19,7 @@ public class ChristmasService {
         menus.add(new Menu("해산물파스타", 35000, MenuCategory.MAIN));
         menus.add(new Menu("크리스마스파스타", 25000, MenuCategory.MAIN));
 
-        menus.add(new Menu("초코케이크", 6000, MenuCategory.DESSERT));
+        menus.add(new Menu("초코케이크", 15000, MenuCategory.DESSERT));
         menus.add(new Menu("아이스크림", 6000, MenuCategory.DESSERT));
 
         menus.add(new Menu("제로콜라", 3000, MenuCategory.DESSERT));
